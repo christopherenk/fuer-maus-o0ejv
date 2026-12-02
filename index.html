@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F6EFE6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mausepups">
+<title>Für meinen Lieblings-Mausepups</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💛</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --creme: #F6EFE6;
+    --creme-tief: #EFE4D6;
+    --papier: #FFFBF6;
+    --salbei: #8FA58C;
+    --salbei-dunkel: #5F7A5C;
+    --salbei-hell: #DCE5D8;
+    --terrakotta: #C9765A;
+    --terrakotta-dunkel: #A95B41;
+    --rose: #E8B7A8;
+    --rose-hell: #F6DED6;
+    --tinte: #3E3530;
+    --tinte-weich: #7A6C64;
+    --schatten: 0 18px 40px -18px rgba(110, 72, 52, .35), 0 4px 12px -6px rgba(110, 72, 52, .18);
+    --radius: 28px;
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: var(--sans);
+    color: var(--tinte);
+    background:
+      radial-gradient(1200px 600px at 110% -10%, var(--rose-hell) 0%, transparent 55%),
+      radial-gradient(900px 500px at -20% 110%, var(--salbei-hell) 0%, transparent 55%),
+      var(--creme);
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    overflow-x: hidden;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 520px;
+    padding: calc(28px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---------- Kopfbereich ---------- */
+  header { text-align: center; padding-top: 6px; }
+
+  .gruss-klein {
+    font-size: .92rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--salbei-dunkel);
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1.9rem, 7.5vw, 2.5rem);
+    line-height: 1.12;
+    margin: 0;
+    color: var(--tinte);
+  }
+
+  h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--terrakotta);
+  }
+
+  .untertitel {
+    margin: 10px auto 0;
+    max-width: 30ch;
+    color: var(--tinte-weich);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .herz-puls {
+    display: inline-block;
+    animation: puls 2.4s ease-in-out infinite;
+  }
+  @keyframes puls {
+    0%, 100% { transform: scale(1); }
+    12% { transform: scale(1.18); }
+    24% { transform: scale(1); }
+    36% { transform: scale(1.12); }
+    48% { transform: scale(1); }
+  }
+
+  /* ---------- Kategorien ---------- */
+  .kategorien {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .chip {
+    font-family: var(--sans);
+    font-size: .95rem;
+    font-weight: 700;
+    border: 1.5px solid transparent;
+    background: rgba(255, 251, 246, .75);
+    color: var(--tinte);
+    padding: 12px 10px;
+    border-radius: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform .15s ease, background .25s ease, border-color .25s ease, color .25s ease, box-shadow .25s ease;
+    box-shadow: 0 2px 8px -4px rgba(110, 72, 52, .25);
+  }
+  .chip:active { transform: scale(.96); }
+  .chip .emoji { font-size: 1.1rem; }
+
+  .chip[aria-pressed="true"] {
+    background: var(--salbei);
+    color: #fff;
+    border-color: var(--salbei-dunkel);
+    box-shadow: 0 8px 18px -10px var(--salbei-dunkel);
+  }
+  .chip[data-kat="ueberraschung"][aria-pressed="true"] {
+    background: var(--terrakotta);
+    border-color: var(--terrakotta-dunkel);
+    box-shadow: 0 8px 18px -10px var(--terrakotta-dunkel);
+  }
+
+  /* ---------- Karte ---------- */
+  .karte {
+    position: relative;
+    background: var(--papier);
+    border-radius: var(--radius);
+    box-shadow: var(--schatten);
+    padding: 34px 26px 22px;
+    min-height: 290px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .karte::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(260px 160px at 100% 0%, var(--rose-hell), transparent 70%),
+      radial-gradient(220px 140px at 0% 100%, var(--salbei-hell), transparent 70%);
+    opacity: .7;
+    pointer-events: none;
+  }
+
+  .karte > * { position: relative; }
+
+  .karte-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--salbei-dunkel);
+    background: var(--salbei-hell);
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+
+  .anfuehrung {
+    font-family: var(--serif);
+    font-size: 4.5rem;
+    line-height: .6;
+    color: var(--rose);
+    height: 28px;
+    user-select: none;
+  }
+
+  .spruch {
+    font-family: var(--serif);
+    font-size: clamp(1.2rem, 5vw, 1.42rem);
+    line-height: 1.5;
+    margin: 6px 0 0;
+    flex: 1;
+    color: var(--tinte);
+  }
+
+  .absender {
+    margin-top: 18px;
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--terrakotta-dunkel);
+    font-size: 1.05rem;
+  }
+
+  .karte-fuss {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--creme-tief);
+  }
+
+  .zaehler {
+    font-size: .82rem;
+    color: var(--tinte-weich);
+  }
+
+  .aktionen { display: flex; gap: 8px; }
+
+  .icon-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: none;
+    background: var(--creme);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: transform .15s ease, background .2s ease;
+    color: var(--tinte-weich);
+  }
+  .icon-btn:active { transform: scale(.9); }
+  .icon-btn svg { width: 22px; height: 22px; }
+
+  .fav-btn.aktiv { background: var(--rose-hell); color: var(--terrakotta); }
+  .fav-btn.aktiv svg path { fill: var(--terrakotta); }
+  .fav-btn.plopp { animation: plopp .45s cubic-bezier(.3, 1.6, .5, 1); }
+  @keyframes plopp {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.35); }
+    100% { transform: scale(1); }
+  }
+
+  /* Text-Animation */
+  .einblenden { animation: einblenden .6s cubic-bezier(.2, .8, .2, 1) both; }
+  .einblenden-2 { animation: einblenden .6s .08s cubic-bezier(.2, .8, .2, 1) both; }
+  .ausblenden { animation: ausblenden .22s ease-in both; }
+
+  @keyframes einblenden {
+    from { opacity: 0; transform: translateY(14px); filter: blur(4px); }
+    to   { opacity: 1; transform: translateY(0); filter: blur(0); }
+  }
+  @keyframes ausblenden {
+    to { opacity: 0; transform: translateY(-8px); filter: blur(3px); }
+  }
+
+  /* ---------- Hauptbutton ---------- */
+  .haupt-btn {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: #fff;
+    border: none;
+    border-radius: 22px;
+    padding: 20px 24px;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--terrakotta) 0%, #D88C6E 55%, var(--rose) 130%);
+    box-shadow: 0 16px 30px -14px var(--terrakotta-dunkel), inset 0 1px 0 rgba(255, 255, 255, .3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: transform .15s ease, box-shadow .2s ease, filter .2s ease;
+  }
+  .haupt-btn:hover { filter: brightness(1.04); }
+  .haupt-btn:active { transform: scale(.97); box-shadow: 0 8px 18px -12px var(--terrakotta-dunkel); }
+  .haupt-btn .pfote { display: inline-block; transition: transform .3s ease; }
+  .haupt-btn:active .pfote { transform: rotate(-20deg); }
+
+  /* ---------- Favoriten-Link ---------- */
+  .favoriten-link {
+    align-self: center;
+    background: none;
+    border: 1.5px solid var(--rose);
+    color: var(--terrakotta-dunkel);
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: .98rem;
+    padding: 11px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background .2s ease;
+  }
+  .favoriten-link:active { background: var(--rose-hell); }
+
+  .badge {
+    background: var(--terrakotta);
+    color: #fff;
+    border-radius: 999px;
+    font-size: .75rem;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    display: inline-grid;
+    place-items: center;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--tinte-weich);
+    font-size: .85rem;
+    margin-top: 4px;
+  }
+
+  /* ---------- Favoriten-Sheet ---------- */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(62, 53, 48, .35);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s ease;
+    z-index: 20;
+  }
+  .overlay.offen { opacity: 1; pointer-events: auto; }
+
+  .sheet {
+    position: fixed;
+    left: 50%;
+    bottom: 0;
+    width: 100%;
+    max-width: 520px;
+    max-height: 82vh;
+    max-height: 82dvh;
+    background: var(--papier);
+    border-radius: 28px 28px 0 0;
+    box-shadow: 0 -20px 50px -20px rgba(62, 53, 48, .4);
+    transform: translate(-50%, 105%);
+    transition: transform .4s cubic-bezier(.2, .9, .25, 1);
+    z-index: 21;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .sheet.offen { transform: translate(-50%, 0); }
+
+  .sheet-griff {
+    width: 44px;
+    height: 5px;
+    border-radius: 99px;
+    background: var(--creme-tief);
+    margin: 12px auto 4px;
+  }
+
+  .sheet-kopf {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 22px 12px;
+  }
+  .sheet-kopf h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.4rem;
+    margin: 0;
+  }
+
+  .fav-liste {
+    list-style: none;
+    margin: 0;
+    padding: 4px 18px 24px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .fav-eintrag {
+    background: var(--creme);
+    border-radius: 20px;
+    padding: 16px 16px 14px 18px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    animation: einblenden .4s ease both;
+  }
+  .fav-eintrag p {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.02rem;
+    line-height: 1.5;
+    flex: 1;
+  }
+  .fav-eintrag small {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--terrakotta-dunkel);
+    font-size: .9rem;
+  }
+  .fav-eintrag .icon-btn { width: 38px; height: 38px; flex-shrink: 0; background: var(--papier); }
+  .fav-eintrag .icon-btn svg { width: 18px; height: 18px; }
+
+  .leer {
+    text-align: center;
+    color: var(--tinte-weich);
+    padding: 30px 20px 40px;
+    line-height: 1.6;
+  }
+  .leer .gross { font-size: 2.4rem; display: block; margin-bottom: 8px; }
+
+  /* ---------- Fliegende Herzen & Pfoten ---------- */
+  .partikel {
+    position: fixed;
+    pointer-events: none;
+    z-index: 30;
+    font-size: 22px;
+    animation: schweben 1.6s ease-out forwards;
+    will-change: transform, opacity;
+  }
+  @keyframes schweben {
+    0%   { opacity: 0; transform: translate(0, 0) scale(.5) rotate(0deg); }
+    15%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(var(--rot)); }
+  }
+
+  /* Dezente Hintergrund-Pfoten */
+  .deko {
+    position: fixed;
+    pointer-events: none;
+    opacity: .09;
+    font-size: 2.4rem;
+    z-index: 0;
+    user-select: none;
+  }
+
+  /* ---------- Toast ---------- */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 30px);
+    background: var(--tinte);
+    color: var(--papier);
+    padding: 12px 20px;
+    border-radius: 999px;
+    font-size: .92rem;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity .25s ease, transform .25s ease;
+    z-index: 40;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .toast.sichtbar { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+
+  @media (min-width: 560px) {
+    .kategorien { grid-template-columns: repeat(4, 1fr); }
+    .chip { flex-direction: column; gap: 4px; padding: 14px 6px; font-size: .88rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- dezente Deko im Hintergrund -->
+<span class="deko" style="top:8%;left:6%;transform:rotate(-18deg)">🐾</span>
+<span class="deko" style="top:38%;right:5%;transform:rotate(22deg)">🐾</span>
+<span class="deko" style="bottom:12%;left:10%;transform:rotate(8deg)">♡</span>
+
+<main class="app">
+  <header>
+    <p class="gruss-klein" id="tagesgruss">Hallo, Maus</p>
+    <h1>Für meinen <em>Lieblings-Mausepups</em> <span class="herz-puls">💛</span></h1>
+    <p class="untertitel">Kleine Worte von Chris &amp; Harry. Immer dann, wenn du sie brauchst – oder einfach so.</p>
+  </header>
+
+  <nav class="kategorien" aria-label="Stimmung wählen">
+    <button class="chip" data-kat="einfach" aria-pressed="false"><span class="emoji">🌿</span>Einfach so</button>
+    <button class="chip" data-kat="aufmunterung" aria-pressed="false"><span class="emoji">☕</span>Aufmunterung</button>
+    <button class="chip" data-kat="chrisharry" aria-pressed="false"><span class="emoji">🐾</span>Chris &amp; Harry</button>
+    <button class="chip" data-kat="ueberraschung" aria-pressed="true"><span class="emoji">🎁</span>Überraschung</button>
+  </nav>
+
+  <section class="karte" aria-live="polite">
+    <span class="karte-label" id="karteLabel">🎁 Überraschung</span>
+    <div class="anfuehrung" aria-hidden="true">“</div>
+    <p class="spruch" id="spruch">Schön, dass du da bist. Tipp auf den Button – wir haben dir was dagelassen.</p>
+    <div class="absender" id="absender">– Chris &amp; Harry</div>
+
+    <div class="karte-fuss">
+      <span class="zaehler" id="zaehler">Schon gelesen: 0</span>
+      <div class="aktionen">
+        <button class="icon-btn" id="teilenBtn" aria-label="Spruch teilen oder kopieren" title="Teilen / Kopieren">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>
+        </button>
+        <button class="icon-btn fav-btn" id="favBtn" aria-label="Als Favorit speichern" aria-pressed="false" title="Favorit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <button class="haupt-btn" id="naechsterBtn">
+    <span>Nächstes Kompliment</span> <span class="pfote">🐾</span>
+  </button>
+
+  <button class="favoriten-link" id="favOeffnen">
+    ♥ Meine Lieblingssprüche <span class="badge" id="favAnzahl">0</span>
+  </button>
+
+  <footer>Mit ganz viel Liebe gemacht von Chris &amp; Harry</footer>
+</main>
+
+<!-- Favoriten -->
+<div class="overlay" id="overlay"></div>
+<aside class="sheet" id="sheet" aria-label="Lieblingssprüche" aria-hidden="true">
+  <div class="sheet-griff"></div>
+  <div class="sheet-kopf">
+    <h2>Deine Lieblingssprüche ♥</h2>
+    <button class="icon-btn" id="favSchliessen" aria-label="Schließen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <ul class="fav-liste" id="favListe"></ul>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   💛 SPRÜCHE – hier kannst du ganz einfach eigene ergänzen!
+   ---------------------------------------------------------------------
+   Jeder Eintrag hat:
+     kategorie:  "einfach" | "aufmunterung" | "chrisharry"
+     von:        "chris" | "harry" | "beide"   (steuert die Unterschrift)
+     text:       der Spruch selbst
+
+   Neuen Spruch hinzufügen? Einfach eine Zeile kopieren, anpassen,
+   Komma nicht vergessen. Fertig.
+   ===================================================================== */
+const SPRUECHE = [
+
+  // ---------- 🌿 EINFACH SO ----------
+  { kategorie: "einfach", von: "chris", text: "Hey Mausepups, nur eine kurze Erinnerung daran, wie unglaublich gut du alles meisterst – auch an Tagen, an denen du es selbst gerade nicht merkst." },
+  { kategorie: "einfach", von: "chris", text: "Du hast diese Art zu lachen, bei der man automatisch mitlachen muss – auch wenn man den Witz gar nicht mitbekommen hat." },
+  { kategorie: "einfach", von: "chris", text: "Ich mag, wie du Dinge bemerkst, die allen anderen entgehen. Die Welt wird ein bisschen schöner, wenn du genau hinschaust." },
+  { kategorie: "einfach", von: "chris", text: "Falls dir heute noch niemand gesagt hat, dass du toll bist: Hiermit erledigt. Und zwar ernst gemeint." },
+  { kategorie: "einfach", von: "chris", text: "Mit dir werden sogar Einkaufen, Wäsche aufhängen und Montagmorgen irgendwie gut. Das ist eine echte Superkraft, Maus." },
+  { kategorie: "einfach", von: "chris", text: "Klug, witzig und manchmal herrlich stur – du bist genau die richtige Mischung." },
+  { kategorie: "einfach", von: "chris", text: "Ich denke gerade an dich. Kein besonderer Grund. Brauch ich auch nicht." },
+  { kategorie: "einfach", von: "chris", text: "Dein Geschmack ist übrigens ausgezeichnet. Beweis: Du hast dich für Harry und mich entschieden." },
+  { kategorie: "einfach", von: "chris", text: "Du machst jeden Raum wärmer, sobald du reinkommst. Das ist keine Floskel, das ist Physik. Glaube ich zumindest." },
+  { kategorie: "einfach", von: "chris", text: "Kleines Update für zwischendurch: Ich bin immer noch ziemlich verknallt in dich, Mausepups." },
+
+  // ---------- ☕ AUFMUNTERUNG ----------
+  { kategorie: "aufmunterung", von: "chris", text: "Heute war viel. Du musst nicht alles schaffen – du darfst auch einfach mal nur durchatmen. Ich bin da." },
+  { kategorie: "aufmunterung", von: "chris", text: "Ein blöder Tag sagt nichts darüber aus, wie großartig du bist. Er ist einfach nur ein blöder Tag." },
+  { kategorie: "aufmunterung", von: "chris", text: "Du hast schon so viel gepackt, wo du vorher dachtest: Das wird nix. Das hier packst du auch, Maus." },
+  { kategorie: "aufmunterung", von: "beide", text: "Wenn's gerade schwer ist: Decke, Tee, Harry auf dem Schoß. Der Rest kann warten." },
+  { kategorie: "aufmunterung", von: "chris", text: "Du bist nicht zu viel und nicht zu wenig. Du bist genau richtig – auch heute, auch erschöpft." },
+  { kategorie: "aufmunterung", von: "chris", text: "Manchmal ist „Ich hab den Tag überstanden“ schon eine ziemlich große Leistung. Ich bin stolz auf dich." },
+  { kategorie: "aufmunterung", von: "chris", text: "Du darfst müde sein. Du darfst genervt sein. Ich hab dich trotzdem lieb – und an solchen Tagen sogar ein bisschen mehr." },
+  { kategorie: "aufmunterung", von: "chris", text: "Weißt du noch, das letzte Mal, als du dachtest, es geht nicht? Du hast es trotzdem geschafft. Nur so als Erinnerung." },
+  { kategorie: "aufmunterung", von: "beide", text: "Sollen die anderen heute ruhig anstrengend sein. Hier bei uns musst du gar nichts." },
+  { kategorie: "aufmunterung", von: "beide", text: "Morgen sieht die Welt schon anders aus. Und bis dahin: Harry übernimmt das Kuscheln, ich den Rest. Du machst einfach mal Pause." },
+
+  // ---------- 🐾 VON CHRIS & HARRY ----------
+  { kategorie: "chrisharry", von: "harry", text: "Wuff! Hier ist Harry. Chris sagt zwar ständig, wie sehr er dich liebt, aber wir wissen beide, dass du eigentlich mein Lieblingsmensch bist." },
+  { kategorie: "chrisharry", von: "chris", text: "Egal wie voll der Tag war: Nach Hause zu kommen und dich und Harry zu sehen, ist immer der beste Teil. Ich liebe dich, Maus." },
+  { kategorie: "chrisharry", von: "harry", text: "Wuff. Ich hab heute dreimal zur Tür geguckt, ob du kommst. Chris auch. Er gibt's nur nicht zu." },
+  { kategorie: "chrisharry", von: "harry", text: "Offizielle Mitteilung von Harry: Deine Socken riechen am allerbesten. Das ist das größte Kompliment, das ein Hund machen kann." },
+  { kategorie: "chrisharry", von: "beide", text: "Wir haben abgestimmt: Du bist einstimmig der beste Mensch im ganzen Haushalt. Harry hat mit der Pfote unterschrieben." },
+  { kategorie: "chrisharry", von: "chris", text: "Seit du da bist, fühlt sich unser Zuhause erst richtig nach Zuhause an. Harry und ich sind uns da ausnahmsweise mal einig." },
+  { kategorie: "chrisharry", von: "harry", text: "Wenn du traurig bist, leg ich meinen Kopf auf dein Knie. Das ist mein Plan für alles. Funktioniert meistens." },
+  { kategorie: "chrisharry", von: "chris", text: "Ich bin jeden Tag ein kleines bisschen dankbar, dass du dich auf uns zwei Chaoten eingelassen hast." },
+  { kategorie: "chrisharry", von: "harry", text: "Wuff wuff! (Übersetzung: Du bist toll. Und du hast bestimmt noch ein Leckerli in der Jackentasche.)" },
+  { kategorie: "chrisharry", von: "beide", text: "Unser Rudel ist klein, aber perfekt. Und du bist das Herz davon." },
+
+];
+
+/* =====================================================================
+   Ab hier: die Technik. Musst du normalerweise nicht anfassen.
+   ===================================================================== */
+
+const KATEGORIEN = {
+  einfach:       { label: "🌿 Einfach so" },
+  aufmunterung:  { label: "☕ Aufmunterung" },
+  chrisharry:    { label: "🐾 Von Chris & Harry" },
+  ueberraschung: { label: "🎁 Überraschung" },
+};
+
+const UNTERSCHRIFT = {
+  chris: "– dein Chris",
+  harry: "– Harry 🐾",
+  beide: "– Chris & Harry 🐾",
+};
+
+const SPEICHER_FAV = "mausepups-favoriten";
+const SPEICHER_ZAHL = "mausepups-gelesen";
+
+// sicheres localStorage (falls es mal nicht verfügbar ist)
+const speicher = {
+  lesen(key, fallback) {
+    try { const w = localStorage.getItem(key); return w ? JSON.parse(w) : fallback; }
+    catch { return fallback; }
+  },
+  schreiben(key, wert) {
+    try { localStorage.setItem(key, JSON.stringify(wert)); } catch {}
+  },
+};
+
+let aktiveKategorie = "ueberraschung";
+let aktuellerSpruch = null;
+let favoriten = speicher.lesen(SPEICHER_FAV, []);   // Liste von Texten
+let gelesen = speicher.lesen(SPEICHER_ZAHL, 0);
+const stapel = {};  // "Mischstapel" pro Kategorie, damit sich nichts zu schnell wiederholt
+
+const $ = (id) => document.getElementById(id);
+const el = {
+  spruch: $("spruch"), absender: $("absender"), label: $("karteLabel"),
+  zaehler: $("zaehler"), favBtn: $("favBtn"), favAnzahl: $("favAnzahl"),
+  naechster: $("naechsterBtn"), teilen: $("teilenBtn"),
+  overlay: $("overlay"), sheet: $("sheet"), favListe: $("favListe"),
+  favOeffnen: $("favOeffnen"), favSchliessen: $("favSchliessen"),
+  toast: $("toast"), gruss: $("tagesgruss"),
+};
+
+/* ---------- Tagesgruß ---------- */
+function setzeTagesgruss() {
+  const h = new Date().getHours();
+  let g;
+  if (h < 5)       g = "Noch wach, Maus? 🌙";
+  else if (h < 11) g = "Guten Morgen, Mausepups ☀️";
+  else if (h < 14) g = "Hallo, Maus 🌿";
+  else if (h < 18) g = "Schönen Nachmittag, Maus ☕";
+  else if (h < 22) g = "Guten Abend, Mausepups 🕯️";
+  else             g = "Gute Nacht bald, Maus 🌙";
+  el.gruss.textContent = g;
+}
+
+/* ---------- Spruch-Auswahl ---------- */
+function mische(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function pool(kat) {
+  return kat === "ueberraschung" ? SPRUECHE : SPRUECHE.filter(s => s.kategorie === kat);
+}
+
+function naechsterAusKategorie(kat) {
+  if (!stapel[kat] || stapel[kat].length === 0) {
+    stapel[kat] = mische(pool(kat));
+    // nicht direkt denselben Spruch zweimal hintereinander
+    if (aktuellerSpruch && stapel[kat].length > 1 && stapel[kat][stapel[kat].length - 1] === aktuellerSpruch) {
+      stapel[kat].unshift(stapel[kat].pop());
+    }
+  }
+  return stapel[kat].pop();
+}
+
+function zeigeSpruch(spruch, mitAnimation = true) {
+  aktuellerSpruch = spruch;
+  const labelKat = aktiveKategorie === "ueberraschung" ? "ueberraschung" : spruch.kategorie;
+
+  const anwenden = () => {
+    el.spruch.textContent = spruch.text;
+    el.absender.textContent = UNTERSCHRIFT[spruch.von] || UNTERSCHRIFT.beide;
+    el.label.textContent = KATEGORIEN[labelKat].label;
+    aktualisiereFavButton();
+    if (mitAnimation) {
+      [el.spruch, el.absender].forEach(n => n.classList.remove("ausblenden", "einblenden", "einblenden-2"));
+      void el.spruch.offsetWidth; // Animation neu starten
+      el.spruch.classList.add("einblenden");
+      el.absender.classList.add("einblenden-2");
+    }
+  };
+
+  if (mitAnimation) {
+    el.spruch.classList.add("ausblenden");
+    el.absender.classList.add("ausblenden");
+    setTimeout(anwenden, 200);
+  } else {
+    anwenden();
+  }
+}
+
+function naechsterSpruch() {
+  const s = naechsterAusKategorie(aktiveKategorie);
+  zeigeSpruch(s);
+  gelesen++;
+  speicher.schreiben(SPEICHER_ZAHL, gelesen);
+  aktualisiereZaehler();
+  const r = el.naechster.getBoundingClientRect();
+  partikelRegen(r.left + r.width / 2, r.top, s.von === "harry" ? ["🐾", "🐾", "🦴", "💛"] : ["💛", "🤍", "🐾", "♡"]);
+}
+
+/* ---------- Kategorien ---------- */
+document.querySelectorAll(".chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    aktiveKategorie = chip.dataset.kat;
+    document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
+    naechsterSpruch();
+  });
+});
+
+/* ---------- Favoriten ---------- */
+function istFavorit(s) { return s && favoriten.some(f => f.text === s.text); }
+
+function aktualisiereFavButton() {
+  const aktiv = istFavorit(aktuellerSpruch);
+  el.favBtn.classList.toggle("aktiv", aktiv);
+  el.favBtn.setAttribute("aria-pressed", String(aktiv));
+  el.favBtn.setAttribute("aria-label", aktiv ? "Aus Favoriten entfernen" : "Als Favorit speichern");
+}
+
+function aktualisiereZaehler() {
+  el.zaehler.textContent = "Schon gelesen: " + gelesen;
+  el.favAnzahl.textContent = favoriten.length;
+}
+
+function toggleFavorit() {
+  if (!aktuellerSpruch) return;
+  if (istFavorit(aktuellerSpruch)) {
+    favoriten = favoriten.filter(f => f.text !== aktuellerSpruch.text);
+    zeigeToast("Aus den Favoriten entfernt");
+  } else {
+    favoriten.unshift({ text: aktuellerSpruch.text, von: aktuellerSpruch.von });
+    const r = el.favBtn.getBoundingClientRect();
+    partikelRegen(r.left + r.width / 2, r.top + r.height / 2, ["💛", "♥", "🤍"], 7);
+    zeigeToast("Gespeichert – für immer ♥");
+  }
+  speicher.schreiben(SPEICHER_FAV, favoriten);
+  el.favBtn.classList.remove("plopp"); void el.favBtn.offsetWidth; el.favBtn.classList.add("plopp");
+  aktualisiereFavButton();
+  aktualisiereZaehler();
+  if (el.sheet.classList.contains("offen")) renderFavoriten();
+}
+
+function renderFavoriten() {
+  el.favListe.innerHTML = "";
+  if (favoriten.length === 0) {
+    el.favListe.innerHTML = '<li class="leer"><span class="gross">🤍</span>Noch keine Lieblingssprüche.<br>Tipp einfach auf das Herz, wenn dir einer besonders gefällt.</li>';
+    return;
+  }
+  favoriten.forEach((f, i) => {
+    const li = document.createElement("li");
+    li.className = "fav-eintrag";
+    li.style.animationDelay = (Math.min(i, 8) * 40) + "ms";
+    const p = document.createElement("p");
+    p.textContent = f.text;
+    const small = document.createElement("small");
+    small.textContent = UNTERSCHRIFT[f.von] || UNTERSCHRIFT.beide;
+    p.appendChild(small);
+    const btn = document.createElement("button");
+    btn.className = "icon-btn";
+    btn.setAttribute("aria-label", "Favorit entfernen");
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    btn.addEventListener("click", () => {
+      favoriten = favoriten.filter(x => x.text !== f.text);
+      speicher.schreiben(SPEICHER_FAV, favoriten);
+      renderFavoriten();
+      aktualisiereFavButton();
+      aktualisiereZaehler();
+    });
+    li.append(p, btn);
+    el.favListe.appendChild(li);
+  });
+}
+
+function oeffneFavoriten() {
+  renderFavoriten();
+  el.overlay.classList.add("offen");
+  el.sheet.classList.add("offen");
+  el.sheet.setAttribute("aria-hidden", "false");
+}
+function schliesseFavoriten() {
+  el.overlay.classList.remove("offen");
+  el.sheet.classList.remove("offen");
+  el.sheet.setAttribute("aria-hidden", "true");
+}
+
+/* ---------- Teilen / Kopieren ---------- */
+async function teilen() {
+  if (!aktuellerSpruch) return;
+  const text = aktuellerSpruch.text + "\n" + (UNTERSCHRIFT[aktuellerSpruch.von] || "");
+  if (navigator.share) {
+    try { await navigator.share({ text }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    zeigeToast("Kopiert 📋");
+  } catch {
+    zeigeToast("Kopieren ging leider nicht");
+  }
+}
+
+/* ---------- Kleine Effekte ---------- */
+function partikelRegen(x, y, zeichen, anzahl = 9) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (let i = 0; i < anzahl; i++) {
+    const s = document.createElement("span");
+    s.className = "partikel";
+    s.textContent = zeichen[Math.floor(Math.random() * zeichen.length)];
+    s.style.left = (x - 11) + "px";
+    s.style.top = (y - 11) + "px";
+    s.style.fontSize = (16 + Math.random() * 14) + "px";
+    s.style.setProperty("--dx", ((Math.random() - .5) * 220) + "px");
+    s.style.setProperty("--dy", (-80 - Math.random() * 160) + "px");
+    s.style.setProperty("--rot", ((Math.random() - .5) * 90) + "deg");
+    s.style.animationDelay = (Math.random() * 120) + "ms";
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1900);
+  }
+}
+
+let toastTimer;
+function zeigeToast(text) {
+  el.toast.textContent = text;
+  el.toast.classList.add("sichtbar");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.toast.classList.remove("sichtbar"), 1800);
+}
+
+/* ---------- Events ---------- */
+el.naechster.addEventListener("click", naechsterSpruch);
+el.favBtn.addEventListener("click", toggleFavorit);
+el.teilen.addEventListener("click", teilen);
+el.favOeffnen.addEventListener("click", oeffneFavoriten);
+el.favSchliessen.addEventListener("click", schliesseFavoriten);
+el.overlay.addEventListener("click", schliesseFavoriten);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") schliesseFavoriten();
+  if ((e.key === " " || e.key === "ArrowRight") && !el.sheet.classList.contains("offen") && e.target === document.body) {
+    e.preventDefault();
+    naechsterSpruch();
+  }
+});
+
+/* ---------- Start ---------- */
+setzeTagesgruss();
+aktualisiereZaehler();
+zeigeSpruch(naechsterAusKategorie("ueberraschung"), false);
+</script>
+</body>
+</html>
