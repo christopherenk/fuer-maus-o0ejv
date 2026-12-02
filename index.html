@@ -37,31 +37,53 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
   html, body { margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  button { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
 
   body {
     min-height: 100vh;
     min-height: 100dvh;
     font-family: var(--sans);
     color: var(--tinte);
-    background:
-      radial-gradient(1200px 600px at 110% -10%, var(--rose-hell) 0%, transparent 55%),
-      radial-gradient(900px 500px at -20% 110%, var(--salbei-hell) 0%, transparent 55%),
-      var(--creme);
-    background-attachment: fixed;
+    background: var(--creme);
     display: flex;
     justify-content: center;
     overflow-x: hidden;
   }
 
+  /* fester Farbverlauf im Hintergrund */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(1200px 600px at 110% -10%, var(--rose-hell) 0%, transparent 55%),
+      radial-gradient(900px 500px at -20% 110%, var(--salbei-hell) 0%, transparent 55%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* sanfter Übergang hinter dem festen Button unten */
+  body::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(112px + env(safe-area-inset-bottom));
+    background: linear-gradient(to bottom, rgba(246, 239, 230, 0), var(--creme) 55%);
+    pointer-events: none;
+    z-index: 9;
+  }
+
   .app {
     width: 100%;
     max-width: 520px;
-    padding: calc(28px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom));
+    padding: calc(24px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(130px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));
     display: flex;
     flex-direction: column;
     gap: 22px;
     position: relative;
-    z-index: 1;
   }
 
   /* ---------- Kopfbereich ---------- */
@@ -190,6 +212,8 @@
     padding: 6px 12px;
     border-radius: 999px;
     margin-bottom: 18px;
+    white-space: normal;
+    line-height: 1.35;
   }
 
   .anfuehrung {
@@ -281,6 +305,14 @@
 
   /* ---------- Hauptbutton ---------- */
   .haupt-btn {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    margin: 0 auto;
+    width: calc(100% - 40px);
+    max-width: 480px;
+    z-index: 10;
     font-family: var(--sans);
     font-weight: 700;
     font-size: 1.15rem;
@@ -470,7 +502,7 @@
   .toast {
     position: fixed;
     left: 50%;
-    bottom: calc(24px + env(safe-area-inset-bottom));
+    bottom: calc(100px + env(safe-area-inset-bottom));
     transform: translate(-50%, 30px);
     background: var(--tinte);
     color: var(--papier);
@@ -488,6 +520,18 @@
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+
+  @media (max-height: 760px) {
+    .app { gap: 16px; }
+    h1 { font-size: clamp(1.7rem, 7vw, 2.1rem); }
+    .gruss-klein { margin-bottom: 4px; font-size: .85rem; }
+    .untertitel { font-size: .9rem; margin-top: 6px; max-width: 36ch; }
+    .chip { padding: 10px 8px; }
+    .karte { min-height: 0; padding: 24px 22px 16px; }
+    .karte-label { margin-bottom: 12px; }
+    .karte-fuss { margin-top: 14px; padding-top: 10px; }
+    .haupt-btn { padding: 17px 22px; }
   }
 
   @media (min-width: 560px) {
@@ -667,13 +711,15 @@ function naechsterAusKategorie(kat) {
 
 function zeigeSpruch(spruch, mitAnimation = true) {
   aktuellerSpruch = spruch;
-  const labelKat = aktiveKategorie === "ueberraschung" ? "ueberraschung" : spruch.kategorie;
 
   const anwenden = () => {
     el.spruch.textContent = spruch.text;
     el.absender.textContent = UNTERSCHRIFT[spruch.von] || UNTERSCHRIFT.beide;
     el.datum.textContent = formatiereDatum(spruch.datum);
-    el.label.textContent = KATEGORIEN[labelKat].label;
+    const herkunft = (KATEGORIEN[spruch.kategorie] || KATEGORIEN.einfach).label;
+    el.label.textContent = aktiveKategorie === "ueberraschung"
+      ? "🎁 Überraschung · " + herkunft.replace(/^\S+\s/, "")
+      : herkunft;
     aktualisiereFavButton();
     if (mitAnimation) {
       [el.spruch, el.absender, el.datum].forEach(n => n.classList.remove("ausblenden", "einblenden", "einblenden-2"));
