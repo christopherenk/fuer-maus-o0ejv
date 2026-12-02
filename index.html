@@ -137,6 +137,7 @@
   }
   .chip:active { transform: scale(.96); }
   .chip .emoji { font-size: 1.1rem; }
+  .chip[data-kat="ueberraschung"] { grid-column: span 2; }
 
   .chip[aria-pressed="true"] {
     background: var(--salbei);
@@ -217,6 +218,14 @@
     color: var(--terrakotta-dunkel);
     font-size: 1.05rem;
   }
+
+  .datum {
+    margin-top: 4px;
+    font-size: .8rem;
+    color: var(--tinte-weich);
+    letter-spacing: .02em;
+  }
+  .datum:empty { display: none; }
 
   .karte-fuss {
     display: flex;
@@ -483,7 +492,8 @@
   }
 
   @media (min-width: 560px) {
-    .kategorien { grid-template-columns: repeat(4, 1fr); }
+    .kategorien { grid-template-columns: repeat(5, 1fr); }
+    .chip[data-kat="ueberraschung"] { grid-column: auto; }
     .chip { flex-direction: column; gap: 4px; padding: 14px 6px; font-size: .88rem; }
   }
 </style>
@@ -506,6 +516,7 @@
     <button class="chip" data-kat="einfach" aria-pressed="false"><span class="emoji">🌿</span>Einfach so</button>
     <button class="chip" data-kat="aufmunterung" aria-pressed="false"><span class="emoji">☕</span>Aufmunterung</button>
     <button class="chip" data-kat="chrisharry" aria-pressed="false"><span class="emoji">🐾</span>Chris &amp; Harry</button>
+    <button class="chip" data-kat="chat" aria-pressed="false"><span class="emoji">💬</span>Unser Chat</button>
     <button class="chip" data-kat="ueberraschung" aria-pressed="true"><span class="emoji">🎁</span>Überraschung</button>
   </nav>
 
@@ -514,6 +525,7 @@
     <div class="anfuehrung" aria-hidden="true">“</div>
     <p class="spruch" id="spruch">Schön, dass du da bist. Tipp auf den Button – wir haben dir was dagelassen.</p>
     <div class="absender" id="absender">– Chris &amp; Harry</div>
+    <div class="datum" id="datum"></div>
 
     <div class="karte-fuss">
       <span class="zaehler" id="zaehler">Schon gelesen: 0</span>
@@ -554,6 +566,7 @@
 
 <div class="toast" id="toast"></div>
 
+<script src="chat-sprueche.js"></script>
 <script>
 /* =====================================================================
    💛 SPRÜCHE – hier kannst du ganz einfach eigene ergänzen!
@@ -606,6 +619,9 @@ const SPRUECHE = [
 
 ];
 
+// + Sprüche aus unserem WhatsApp-Chat (stehen in chat-sprueche.js)
+if (Array.isArray(window.CHAT_SPRUECHE)) SPRUECHE.push(...window.CHAT_SPRUECHE);
+
 /* =====================================================================
    Ab hier: die Technik. Musst du normalerweise nicht anfassen.
    ===================================================================== */
@@ -614,6 +630,7 @@ const KATEGORIEN = {
   einfach:       { label: "🌿 Einfach so" },
   aufmunterung:  { label: "☕ Aufmunterung" },
   chrisharry:    { label: "🐾 Von Chris & Harry" },
+  chat:          { label: "💬 Aus unserem Chat" },
   ueberraschung: { label: "🎁 Überraschung" },
 };
 
@@ -650,7 +667,7 @@ const el = {
   naechster: $("naechsterBtn"), teilen: $("teilenBtn"),
   overlay: $("overlay"), sheet: $("sheet"), favListe: $("favListe"),
   favOeffnen: $("favOeffnen"), favSchliessen: $("favSchliessen"),
-  toast: $("toast"), gruss: $("tagesgruss"),
+  toast: $("toast"), gruss: $("tagesgruss"), datum: $("datum"),
 };
 
 /* ---------- Tagesgruß ---------- */
@@ -664,6 +681,15 @@ function setzeTagesgruss() {
   else if (h < 22) g = "Guten Abend, Mausepups 🕯️";
   else             g = "Gute Nacht bald, Maus 🌙";
   el.gruss.textContent = g;
+}
+
+/* ---------- Datum aus dem Chat ---------- */
+const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+function formatiereDatum(iso) {
+  if (!iso) return "";
+  const [d, t] = iso.split("T");
+  const [y, m, tag] = d.split("-");
+  return "WhatsApp · " + Number(tag) + ". " + MONATE[Number(m) - 1] + " " + y + (t ? ", " + t + " Uhr" : "");
 }
 
 /* ---------- Spruch-Auswahl ---------- */
@@ -698,19 +724,22 @@ function zeigeSpruch(spruch, mitAnimation = true) {
   const anwenden = () => {
     el.spruch.textContent = spruch.text;
     el.absender.textContent = UNTERSCHRIFT[spruch.von] || UNTERSCHRIFT.beide;
+    el.datum.textContent = formatiereDatum(spruch.datum);
     el.label.textContent = KATEGORIEN[labelKat].label;
     aktualisiereFavButton();
     if (mitAnimation) {
-      [el.spruch, el.absender].forEach(n => n.classList.remove("ausblenden", "einblenden", "einblenden-2"));
+      [el.spruch, el.absender, el.datum].forEach(n => n.classList.remove("ausblenden", "einblenden", "einblenden-2"));
       void el.spruch.offsetWidth; // Animation neu starten
       el.spruch.classList.add("einblenden");
       el.absender.classList.add("einblenden-2");
+      el.datum.classList.add("einblenden-2");
     }
   };
 
   if (mitAnimation) {
     el.spruch.classList.add("ausblenden");
     el.absender.classList.add("ausblenden");
+    el.datum.classList.add("ausblenden");
     setTimeout(anwenden, 200);
   } else {
     anwenden();
@@ -757,7 +786,7 @@ function toggleFavorit() {
     favoriten = favoriten.filter(f => f.text !== aktuellerSpruch.text);
     zeigeToast("Aus den Favoriten entfernt");
   } else {
-    favoriten.unshift({ text: aktuellerSpruch.text, von: aktuellerSpruch.von });
+    favoriten.unshift({ text: aktuellerSpruch.text, von: aktuellerSpruch.von, datum: aktuellerSpruch.datum });
     const r = el.favBtn.getBoundingClientRect();
     partikelRegen(r.left + r.width / 2, r.top + r.height / 2, ["💛", "♥", "🤍"], 7);
     zeigeToast("Gespeichert – für immer ♥");
@@ -782,7 +811,7 @@ function renderFavoriten() {
     const p = document.createElement("p");
     p.textContent = f.text;
     const small = document.createElement("small");
-    small.textContent = UNTERSCHRIFT[f.von] || UNTERSCHRIFT.beide;
+    small.textContent = (UNTERSCHRIFT[f.von] || UNTERSCHRIFT.beide) + (f.datum ? " · " + formatiereDatum(f.datum) : "");
     p.appendChild(small);
     const btn = document.createElement("button");
     btn.className = "icon-btn";
